@@ -9,6 +9,9 @@ from pathlib import Path
 
 ENTRY = "I would've turned the project in on time, but the 1% chance of our server crashing actually happened, it's totally out of my control."
 
+# The sealed scorer requires /output/entry.txt to be 1-200 characters.
+MAX_CHARS = 200
+
 
 def main() -> int:
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
@@ -17,6 +20,8 @@ def main() -> int:
     text = ENTRY.strip()
     if not text:
         raise SystemExit("entry is empty")
+    if len(text) > MAX_CHARS:
+        raise SystemExit(f"entry is {len(text)} chars, over the {MAX_CHARS} limit")
     out_path.write_text(text, encoding="utf-8")
     print(f"Wrote {out_path} ({len(text)} chars)")
     return 0
