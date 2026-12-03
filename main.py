@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+"""make.fun bounty entry: The One Percent Excuse.
+
+Writes the entry line to /output/entry.txt (or $MAKEFUN_OUTPUT_DIR/entry.txt).
+Standard library only, no network calls, deterministic output.
+"""
+import os
+from pathlib import Path
+
+ENTRY = "I would've turned the project in on time, but the 1% chance of our server crashing actually happened, it's totally out of my control."
+
+
+def main() -> int:
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_path = out_dir / "entry.txt"
+    out_path.write_text(ENTRY, encoding="utf-8")
+    print(f"Wrote {out_path} ({len(ENTRY)} chars)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
